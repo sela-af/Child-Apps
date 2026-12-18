@@ -873,24 +873,19 @@
     });
   }
 
-  function shareToWhatsApp() {
+function shareToWhatsApp() {
     const who = userName || "אני";
-    let msg = "🏆 הי! הנה סיכום התרגול של " + who + " באנגלית:
-";
-    msg += "⭐ ניקוד כללי: " + stats.totalScore + " נקודות (" + getLevelName(stats.totalScore) + ")
-";
-    msg += "🔥 רצף יומי: " + stats.streakDays + " ימים ברצף
-";
-    msg += "⚡ שיא רצף תשובות: " + stats.bestCombo + "
-";
+    let msg = "🏆 הי! הנה סיכום התרגול של " + who + " באנגלית:\n";
+    msg += "⭐ ניקוד כללי: " + stats.totalScore + " נקודות (" + getLevelName(stats.totalScore) + ")\n";
+    msg += "🔥 רצף יומי: " + stats.streakDays + " ימים ברצף\n";
+    msg += "⚡ שיא רצף תשובות: " + stats.bestCombo + "\n";
     datasets.forEach(ds => {
-      msg += "📊 מוכנות ל-" + ds.title + ": " + getDatasetReadiness(ds) + "%
-";
+      msg += "📊 מוכנות ל-" + ds.title + ": " + getDatasetReadiness(ds) + "%\n";
     });
     const url = "https://wa.me/?text=" + encodeURIComponent(msg);
     window.open(url, "_blank");
   }
-
+  
   function addToReview(wordObj) {
     if (!wordObj) return;
     if (!reviewWords.some(w => w.en === wordObj.en)) {
