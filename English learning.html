@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="תרגול אנגלית" />
-  <title>תרגול אנגלית לכיתה ד'</title>
+  <meta name="apple-mobile-web-app-title" content="English learning" />
+  <title>English learning – תרגול אנגלית לכיתה ד'</title>
   <style>
     :root {
       --primary: #4f46e5;
@@ -33,9 +34,40 @@
       align-items: center;
     }
     .app-container { width: 100%; max-width: 600px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 16px; }
+    header { text-align: center; margin-bottom: 12px; }
     header h1 { margin: 0; font-size: 1.7rem; color: var(--primary); }
     .subtitle { margin: 4px 0 0; font-size: 0.95rem; color: var(--muted); }
+
+    .filter-bar {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-bar label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .filter-select {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #c7d2fe;
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      outline: none;
+    }
+
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -43,7 +75,7 @@
       background: rgba(255, 255, 255, 0.75);
       padding: 6px;
       border-radius: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
     .tab-btn {
@@ -140,6 +172,7 @@
     .word-en { font-size: 2.5rem; font-weight: 800; color: var(--primary); direction: ltr; }
     .word-he { font-size: 2.3rem; font-weight: 800; color: #047857; }
     .word-hint { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+    .word-source { margin-top: 10px; font-size: 0.78rem; color: var(--muted); background: rgba(255,255,255,0.7); padding: 2px 10px; border-radius: 10px; }
     .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .counter { font-weight: 700; color: var(--muted); font-size: 0.95rem; }
     .quiz-word-box {
@@ -201,15 +234,34 @@
       margin-bottom: 8px;
     }
     .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+    .error-banner {
+      background: var(--danger-light);
+      color: #991b1b;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
   </style>
 </head>
 <body>
 
 <div class="app-container">
   <header>
-    <h1>תרגול אנגלית – כיתה ד'</h1>
-    <p class="subtitle">רשימת המילים למבחן • דצמבר 2026</p>
+    <h1>English learning – כיתה ד'</h1>
+    <p class="subtitle">לומדים אוצר מילים באנגלית בקלות</p>
   </header>
+
+  <div id="error-banner" class="error-banner"></div>
+
+  <div class="filter-bar">
+    <label for="dataset-filter">בחירת רשימת מילים:</label>
+    <select id="dataset-filter" class="filter-select" onchange="onFilterChange()">
+      <option value="all">טוען רשימות...</option>
+    </select>
+  </div>
 
   <nav class="tabs">
     <button type="button" class="tab-btn active" onclick="switchTab('flashcards', this)">
@@ -241,23 +293,25 @@
     <div class="flashcard-scene" onclick="flipCard()">
       <div class="flashcard" id="flashcard">
         <div class="card-face card-front">
-          <div class="word-en" id="fc-en">bird</div>
+          <div class="word-en" id="fc-en">...</div>
           <div class="word-hint">לחצו לתרגום בעברית</div>
+          <div class="word-source" id="fc-source-front"></div>
         </div>
         <div class="card-face card-back">
-          <div class="word-he" id="fc-he">ציפור</div>
+          <div class="word-he" id="fc-he">...</div>
           <div class="word-hint" id="fc-note"></div>
+          <div class="word-source" id="fc-source-back"></div>
         </div>
       </div>
     </div>
     <div style="text-align:center; margin-bottom:16px;">
-      <button type="button" class="btn btn-secondary" onclick="speakWord(words[fcIndex].en)">
+      <button type="button" class="btn btn-secondary" onclick="speakWord(words[fcIndex] ? words[fcIndex].en : '')">
         🔊 השמע מילה
       </button>
     </div>
     <div class="controls-row">
       <button type="button" class="btn btn-primary" onclick="prevCard()">➡️ הקודם</button>
-      <span class="counter" id="fc-counter">1 / 32</span>
+      <span class="counter" id="fc-counter">0 / 0</span>
       <button type="button" class="btn btn-primary" onclick="nextCard()">הבא ⬅️</button>
     </div>
   </section>
@@ -268,8 +322,8 @@
       <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="nextQuizQuestion()">דלג ↻</button>
     </div>
     <div class="quiz-word-box">
-      <div class="word-en" id="quiz-word" style="margin-bottom:8px;">computer</div>
-      <button type="button" class="btn btn-secondary" style="padding:6px 14px; font-size:0.9rem;" onclick="speakWord(currentQuizWord.en)">🔊 השמע</button>
+      <div class="word-en" id="quiz-word" style="margin-bottom:8px;">...</div>
+      <button type="button" class="btn btn-secondary" style="padding:6px 14px; font-size:0.9rem;" onclick="speakWord(currentQuizWord ? currentQuizWord.en : '')">🔊 השמע</button>
     </div>
     <div class="quiz-options" id="quiz-options"></div>
     <div class="feedback" id="quiz-feedback"></div>
@@ -293,9 +347,9 @@
   <section id="panel-spelling" class="panel">
     <div class="quiz-word-box">
       <div style="font-size:0.95rem; color:var(--muted); margin-bottom:4px;">איך כותבים באנגלית:</div>
-      <div class="word-he" id="sp-he">מחשב</div>
+      <div class="word-he" id="sp-he">...</div>
       <div class="word-hint" id="sp-note"></div>
-      <button type="button" class="btn btn-secondary" style="margin-top:10px; padding:6px 14px; font-size:0.9rem;" onclick="speakWord(currentSpellingWord.en)">🔊 רמז שמיעה</button>
+      <button type="button" class="btn btn-secondary" style="margin-top:10px; padding:6px 14px; font-size:0.9rem;" onclick="speakWord(currentSpellingWord ? currentSpellingWord.en : '')">🔊 רמז שמיעה</button>
     </div>
     <input type="text" id="sp-input" class="spelling-input" placeholder="הקלידו באנגלית..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkSpelling()" />
     <div class="feedback" id="sp-feedback"></div>
@@ -319,40 +373,9 @@
 </div>
 
 <script>
-  const words = [
-    { en: "bird", he: "ציפור" },
-    { en: "computer", he: "מחשב" },
-    { en: "eraser", he: "מחק" },
-    { en: "learn", he: "ללמוד" },
-    { en: "week", he: "שבוע" },
-    { en: "meet", he: "לפגוש" },
-    { en: "art", he: "אומנות" },
-    { en: "music", he: "מוזיקה" },
-    { en: "brother", he: "אח" },
-    { en: "teacher", he: "מורה" },
-    { en: "write", he: "לכתוב" },
-    { en: "food", he: "אוכל" },
-    { en: "pencil", he: "עיפרון" },
-    { en: "year", he: "שנה" },
-    { en: "paper", he: "נייר" },
-    { en: "friend", he: "חבר" },
-    { en: "school", he: "בית ספר" },
-    { en: "the", he: "הא הידיעה (ה)" },
-    { en: "we", he: "אנחנו" },
-    { en: "games", he: "משחקים" },
-    { en: "class", he: "כיתה" },
-    { en: "town", he: "עיר" },
-    { en: "board", he: "לוח" },
-    { en: "read", he: "לקרוא" },
-    { en: "home", he: "בית", note: "(הבית שלך / תחושת שייכות)" },
-    { en: "draw", he: "לצייר" },
-    { en: "sing", he: "לשיר" },
-    { en: "basketball", he: "כדורסל" },
-    { en: "cake", he: "עוגה" },
-    { en: "cow", he: "פרה" },
-    { en: "rain", he: "גשם" },
-    { en: "house", he: "בית", note: "(מבנה פיזי של בית)" }
-  ];
+  const DATA_INDEX_URL = "./english-learning-data/index.json";
+  let datasets = []; // Loaded dataset objects {id, title, words}
+  let words = [];    // Currently active (filtered) words
 
   let reviewWords = [];
   try {
@@ -369,6 +392,7 @@
   }
 
   function addToReview(wordObj) {
+    if (!wordObj) return;
     if (!reviewWords.some(w => w.en === wordObj.en)) {
       reviewWords.push(wordObj);
       saveReview();
@@ -397,16 +421,92 @@
     }
   }
 
+  // פונקציית הקראה באנגלית (מהירות 0.8)
   function speakWord(text) {
+    if (!text) return;
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "en-US";
-        utterance.rate = 0.85;
+        utterance.rate = 0.8;
         window.speechSynthesis.speak(utterance);
       }
     } catch (e) {}
+  }
+
+  async function loadAllData() {
+    const errorBanner = document.getElementById("error-banner");
+    try {
+      const indexRes = await fetch(DATA_INDEX_URL, { cache: "no-store" });
+      if (!indexRes.ok) throw new Error("לא נמצא קובץ האינדקס: " + DATA_INDEX_URL);
+      const indexList = await indexRes.json();
+
+      datasets = [];
+      for (const item of indexList) {
+        const res = await fetch("./" + item.file, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const taggedWords = (data.words || []).map(w => ({
+          ...w,
+          datasetId: data.id || item.id,
+          datasetTitle: data.title || item.title
+        }));
+        datasets.push({
+          id: data.id || item.id,
+          title: data.title || item.title,
+          words: taggedWords
+        });
+      }
+
+      const select = document.getElementById("dataset-filter");
+      select.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      const totalCount = datasets.reduce((sum, d) => sum + d.words.length, 0);
+      allOpt.textContent = "הכל ביחד (" + totalCount + " מילים)";
+      select.appendChild(allOpt);
+
+      datasets.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.title + " (" + d.words.length + " מילים)";
+        select.appendChild(opt);
+      });
+
+      applyFilter("all");
+    } catch (err) {
+      errorBanner.style.display = "block";
+      errorBanner.textContent = "לא הצלחנו לטעון את קבצי המילים. ודאו שתיקיית english-learning-data הועלתה ל-GitHub ושאתם פותחים את האפליקציה דרך הקישור של GitHub Pages.";
+      console.error(err);
+    }
+  }
+
+  function onFilterChange() {
+    const val = document.getElementById("dataset-filter").value;
+    applyFilter(val);
+  }
+
+  function applyFilter(datasetId) {
+    if (datasetId === "all") {
+      words = datasets.flatMap(d => d.words);
+    } else {
+      const ds = datasets.find(d => d.id === datasetId);
+      words = ds ? ds.words.slice() : [];
+    }
+
+    fcIndex = 0;
+    currentQuizWord = null;
+    currentSpellingWord = null;
+    renderFlashcard();
+
+    const activePanel = document.querySelector(".panel.active");
+    if (activePanel) {
+      if (activePanel.id === "panel-quiz") nextQuizQuestion();
+      if (activePanel.id === "panel-match") initMatchGame();
+      if (activePanel.id === "panel-spelling") nextSpelling();
+      if (activePanel.id === "panel-review") renderReviewList();
+    }
   }
 
   function switchTab(tabName, btn) {
@@ -425,11 +525,22 @@
   function renderFlashcard() {
     const card = document.getElementById("flashcard");
     card.classList.remove("flipped");
+    if (words.length === 0) {
+      document.getElementById("fc-en").textContent = "...";
+      document.getElementById("fc-he").textContent = "...";
+      document.getElementById("fc-note").textContent = "";
+      document.getElementById("fc-source-front").textContent = "";
+      document.getElementById("fc-source-back").textContent = "";
+      document.getElementById("fc-counter").textContent = "0 / 0";
+      return;
+    }
     const w = words[fcIndex];
     setTimeout(() => {
       document.getElementById("fc-en").textContent = w.en;
       document.getElementById("fc-he").textContent = w.he;
       document.getElementById("fc-note").textContent = w.note || "";
+      document.getElementById("fc-source-front").textContent = w.datasetTitle || "";
+      document.getElementById("fc-source-back").textContent = w.datasetTitle || "";
       document.getElementById("fc-counter").textContent = (fcIndex + 1) + " / " + words.length;
     }, 80);
   }
@@ -437,10 +548,12 @@
     document.getElementById("flashcard").classList.toggle("flipped");
   }
   function nextCard() {
+    if (words.length === 0) return;
     fcIndex = (fcIndex + 1) % words.length;
     renderFlashcard();
   }
   function prevCard() {
+    if (words.length === 0) return;
     fcIndex = (fcIndex - 1 + words.length) % words.length;
     renderFlashcard();
   }
@@ -454,6 +567,7 @@
   }
 
   function nextQuizQuestion() {
+    if (words.length === 0) return;
     quizAnswered = false;
     document.getElementById("quiz-feedback").textContent = "";
     document.getElementById("quiz-next-btn").style.display = "none";
@@ -503,25 +617,27 @@
   let matchSelectedEn = null;
   let matchSelectedHe = null;
   let matchedCount = 0;
-  const matchRoundSize = 5;
+  let currentRoundSize = 5;
 
   function initMatchGame() {
     matchedCount = 0;
     matchSelectedEn = null;
     matchSelectedHe = null;
     document.getElementById("match-feedback").textContent = "";
+    const enCol = document.getElementById("match-en-col");
+    const heCol = document.getElementById("match-he-col");
+    enCol.innerHTML = "";
+    heCol.innerHTML = "";
+
+    if (words.length === 0) return;
 
     const pool = shuffle(words);
     const round = [];
     for (let i = 0; i < pool.length; i++) {
       if (!round.some(r => r.he === pool[i].he)) round.push(pool[i]);
-      if (round.length === matchRoundSize) break;
+      if (round.length === Math.min(5, words.length)) break;
     }
-
-    const enCol = document.getElementById("match-en-col");
-    const heCol = document.getElementById("match-he-col");
-    enCol.innerHTML = "";
-    heCol.innerHTML = "";
+    currentRoundSize = round.length;
 
     shuffle(round).forEach(w => {
       const el = document.createElement("div");
@@ -567,7 +683,7 @@
         enItem.el.classList.add("matched");
         heItem.el.classList.add("matched");
         matchedCount++;
-        if (matchedCount === matchRoundSize) {
+        if (matchedCount === currentRoundSize) {
           document.getElementById("match-feedback").textContent = "אלופים! התאמתם את כל הזוגות!";
           document.getElementById("match-feedback").style.color = "var(--success)";
         }
@@ -587,6 +703,7 @@
   let spellingHintLevel = 0;
 
   function nextSpelling() {
+    if (words.length === 0) return;
     currentSpellingWord = words[Math.floor(Math.random() * words.length)];
     spellingHintLevel = 0;
     document.getElementById("sp-he").textContent = currentSpellingWord.he;
@@ -661,7 +778,7 @@
   }
 
   updateReviewBadge();
-  renderFlashcard();
+  loadAllData();
 </script>
 </body>
 </html>

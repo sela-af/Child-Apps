@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2026-10-vocab",
+    "title": "אוצר מילים אוקטובר 26",
+    "type": "vocab",
+    "file": "english-learning-data/2026-10-vocab.json"
+  },
+  {
+    "id": "2026-12-vocab",
+    "title": "אוצר מילים דצמבר 26",
+    "type": "vocab",
+    "file": "english-learning-data/2026-12-vocab.json"
+  }
+]
