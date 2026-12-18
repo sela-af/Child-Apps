@@ -14,8 +14,11 @@
       --primary-light: #eef2ff;
       --success: #10b981;
       --success-light: #d1fae5;
+      --warning: #f59e0b;
+      --warning-light: #fef3c7;
       --danger: #ef4444;
       --danger-light: #fee2e2;
+      --whatsapp: #25d366;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -34,9 +37,50 @@
       align-items: center;
     }
     .app-container { width: 100%; max-width: 600px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 12px; }
-    header h1 { margin: 0; font-size: 1.7rem; color: var(--primary); }
-    .subtitle { margin: 4px 0 0; font-size: 0.95rem; color: var(--muted); }
+    header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 0 46px;
+    }
+    header h1 { margin: 0; font-size: 1.6rem; color: var(--primary); }
+    .subtitle { margin: 4px 0 0; font-size: 0.92rem; color: var(--muted); }
+    .settings-trigger {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid #c7d2fe;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .mini-stats {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
 
     .filter-bar {
       background: rgba(255, 255, 255, 0.85);
@@ -70,9 +114,9 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.75);
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.78);
       padding: 6px;
       border-radius: 16px;
       margin-bottom: 16px;
@@ -81,18 +125,18 @@
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 10px 4px;
+      padding: 9px 2px;
       border-radius: 12px;
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
-    .tab-btn span.icon { font-size: 1.3rem; }
+    .tab-btn span.icon { font-size: 1.2rem; }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
@@ -101,10 +145,11 @@
     .badge {
       background: var(--danger);
       color: #fff;
-      font-size: 0.65rem;
-      padding: 1px 6px;
+      font-size: 0.62rem;
+      padding: 1px 5px;
       border-radius: 10px;
     }
+
     .panel {
       display: none;
       background: var(--card);
@@ -130,6 +175,8 @@
     .btn-secondary { background: var(--primary-light); color: var(--primary); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger-light); color: var(--danger); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; width: 100%; font-size: 1.05rem; }
+
     .flashcard-scene {
       perspective: 1000px;
       width: 100%;
@@ -195,7 +242,7 @@
     }
     .option-btn.correct { background: var(--success-light); border-color: var(--success); color: #065f46; }
     .option-btn.wrong { background: var(--danger-light); border-color: var(--danger); color: #991b1b; }
-    .feedback { text-align: center; font-weight: 700; font-size: 1.1rem; min-height: 28px; margin-bottom: 10px; }
+    .feedback { text-align: center; font-weight: 700; font-size: 1.05rem; min-height: 28px; margin-bottom: 10px; }
     .match-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-item {
@@ -244,15 +291,175 @@
       margin-bottom: 14px;
       display: none;
     }
+
+    /* Achievements Panel */
+    .hero-score-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+    }
+    .hero-score-value { font-size: 3rem; font-weight: 900; line-height: 1.1; }
+    .hero-score-label { font-size: 0.95rem; opacity: 0.9; margin-top: 2px; }
+    .hero-level {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .mini-card .val { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .mini-card .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .readiness-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .readiness-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .readiness-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.25rem; color: var(--primary); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    /* Toast Popup */
+    .toast-container {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: 90%;
+      max-width: 360px;
+    }
+    .toast {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      animation: toastInOut 2.6s ease forwards;
+    }
+    .toast.success { background: #059669; }
+    .toast.bonus { background: #d97706; }
+    .toast.info { background: #4f46e5; }
+    @keyframes toastInOut {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+      12% { opacity: 1; transform: translateY(0) scale(1); }
+      82% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-12px) scale(0.95); }
+    }
   </style>
 </head>
 <body>
 
+<div class="toast-container" id="toast-container"></div>
+
 <div class="app-container">
   <header>
-    <h1>English learning – כיתה ד'</h1>
+    <button type="button" class="settings-trigger" onclick="openSettings()" title="הגדרות">⚙️</button>
+    <h1 id="greeting-title">English learning</h1>
     <p class="subtitle">לומדים אוצר מילים באנגלית בקלות</p>
   </header>
+
+  <div class="mini-stats">
+    <span class="stat-pill">⭐ <span id="top-total-score">0</span> נק'</span>
+    <span class="stat-pill">🔥 <span id="top-streak">0</span> ימים</span>
+    <span class="stat-pill">⚡ רצף: <span id="top-combo">0</span></span>
+  </div>
 
   <div id="error-banner" class="error-banner"></div>
 
@@ -283,6 +490,10 @@
     <button type="button" class="tab-btn" onclick="switchTab('review', this)">
       <span class="icon">⭐</span>
       <span>חיזוק <span id="review-badge" class="badge" style="display:none;">0</span></span>
+    </button>
+    <button type="button" class="tab-btn" onclick="switchTab('achievements', this)">
+      <span class="icon">🏆</span>
+      <span>הישגים</span>
     </button>
   </nav>
 
@@ -318,7 +529,7 @@
 
   <section id="panel-quiz" class="panel">
     <div class="controls-row" style="margin-bottom:12px;">
-      <span class="counter">ניקוד: <strong id="quiz-score">0</strong></span>
+      <span class="counter">ניקוד סבב: <strong id="quiz-score">0</strong></span>
       <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="nextQuizQuestion()">דלג ↻</button>
     </div>
     <div class="quiz-word-box">
@@ -366,29 +577,318 @@
       <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:0.8rem;" onclick="clearReviewList()">נקה רשימה</button>
     </div>
     <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
-      כל מילה שתטעו בה בחידון, בהתאמה או בהכתבה תופיע כאן אוטומטית כדי שתוכלו לחזור עליה.
+      כל מילה שתטעו בה בחידון, בהתאמה או בהכתבה תופיע כאן אוטומטית. כשתסמנו "✓ למדתי" תקבלו בונוס של +15 נקודות!
     </p>
     <div id="review-list"></div>
   </section>
+
+  <section id="panel-achievements" class="panel">
+    <div class="hero-score-card">
+      <div class="hero-score-value" id="ach-total-score">0</div>
+      <div class="hero-score-label">ניקוד כללי מצטבר</div>
+      <div class="hero-level" id="ach-level">דרגה: מתחיל</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="mini-card">
+        <div class="val" id="ach-streak">0</div>
+        <div class="lbl">ימים ברצף 🔥</div>
+      </div>
+      <div class="mini-card">
+        <div class="val" id="ach-best-combo">0</div>
+        <div class="lbl">שיא רצף ⚡</div>
+      </div>
+      <div class="mini-card">
+        <div class="val" id="ach-correct">0</div>
+        <div class="lbl">תשובות נכונות ✅</div>
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 10px; color:var(--primary); font-size:1.05rem;">מידת מוכנות לפי מבחן / רשימה</h3>
+    <div id="readiness-list"></div>
+
+    <div style="margin-top:18px;">
+      <button type="button" class="btn btn-whatsapp" onclick="shareToWhatsApp()">
+        📲 שתף הישגים בוואטסאפ
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- Onboarding Name Modal -->
+<div class="modal-backdrop" id="name-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>היי! מי מתאמן היום? 👋</h2>
+    </div>
+    <p style="margin-top:0; font-size:0.95rem; color:var(--muted);">
+      הכניסו את השם שלכם כדי שנשמור לכם את הניקוד, הרצף ומידת המוכנות במכשיר הזה.
+    </p>
+    <div class="form-group">
+      <input type="text" id="onboarding-name-input" class="form-control" placeholder="למשל: אלון / איתן" onkeydown="if(event.key==='Enter') saveOnboardingName()" />
+    </div>
+    <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveOnboardingName()">בואו נתחיל! 🚀</button>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeSettings()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>הגדרות ⚙️</h2>
+      <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="closeSettings()">סגור</button>
+    </div>
+
+    <div class="form-group">
+      <label for="setting-name">שם התלמיד</label>
+      <input type="text" id="setting-name" class="form-control" placeholder="השם שלך" />
+    </div>
+
+    <div class="form-group">
+      <label for="setting-voice">סוג הקול להקראה</label>
+      <select id="setting-voice" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="setting-rate">
+        <span>מהירות הקראה</span>
+        <span id="setting-rate-val">0.8</span>
+      </label>
+      <input type="range" id="setting-rate" min="0.5" max="1.2" step="0.05" value="0.8" oninput="document.getElementById('setting-rate-val').textContent = this.value" />
+    </div>
+
+    <div class="form-group">
+      <label for="setting-volume">
+        <span>עוצמת שמע</span>
+        <span id="setting-volume-val">0.85</span>
+      </label>
+      <input type="range" id="setting-volume" min="0.2" max="1.0" step="0.05" value="0.85" oninput="document.getElementById('setting-volume-val').textContent = this.value" />
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:16px;">
+      <button type="button" class="btn btn-secondary" style="flex:1;" onclick="testVoice()">🔊 השמע דוגמה</button>
+      <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveSettings()">שמור</button>
+    </div>
+  </div>
 </div>
 
 <script>
   const DATA_INDEX_URL = "./english-learning-data/index.json";
-  let datasets = []; // Loaded dataset objects {id, title, words}
-  let words = [];    // Currently active (filtered) words
+  const STORAGE_KEYS = {
+    name: "eng_grade4_user_name",
+    voice: "eng_grade4_voice_settings",
+    stats: "eng_grade4_stats",
+    mastery: "eng_grade4_mastery",
+    review: "eng_grade4_review"
+  };
 
+  let datasets = [];
+  let words = [];
+
+  // Default state
+  let userName = "";
+  let voiceSettings = { voiceName: "", rate: 0.8, volume: 0.85 };
+  let stats = {
+    totalScore: 0,
+    totalCorrect: 0,
+    currentCombo: 0,
+    bestCombo: 0,
+    streakDays: 0,
+    lastActiveDate: ""
+  };
+  let mastery = {}; // { [datasetId]: { [enWord]: 0..3 } }
   let reviewWords = [];
-  try {
-    reviewWords = JSON.parse(localStorage.getItem("eng_grade4_review") || "[]");
-  } catch (e) {
-    reviewWords = [];
+
+  function loadLocalState() {
+    try { userName = localStorage.getItem(STORAGE_KEYS.name) || ""; } catch (e) {}
+    try {
+      const vs = JSON.parse(localStorage.getItem(STORAGE_KEYS.voice) || "null");
+      if (vs) voiceSettings = { ...voiceSettings, ...vs };
+    } catch (e) {}
+    try {
+      const st = JSON.parse(localStorage.getItem(STORAGE_KEYS.stats) || "null");
+      if (st) stats = { ...stats, ...st };
+    } catch (e) {}
+    try {
+      const ms = JSON.parse(localStorage.getItem(STORAGE_KEYS.mastery) || "null");
+      if (ms) mastery = ms;
+    } catch (e) {}
+    try {
+      reviewWords = JSON.parse(localStorage.getItem(STORAGE_KEYS.review) || "[]");
+    } catch (e) { reviewWords = []; }
+  }
+
+  function saveStats() {
+    try { localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats)); } catch (e) {}
+    updateStatsUI();
+  }
+
+  function saveMastery() {
+    try { localStorage.setItem(STORAGE_KEYS.mastery, JSON.stringify(mastery)); } catch (e) {}
   }
 
   function saveReview() {
-    try {
-      localStorage.setItem("eng_grade4_review", JSON.stringify(reviewWords));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEYS.review, JSON.stringify(reviewWords)); } catch (e) {}
     updateReviewBadge();
+  }
+
+  function updateGreeting() {
+    const title = document.getElementById("greeting-title");
+    title.textContent = userName ? ("שלום " + userName + "! 👋") : "English learning";
+  }
+
+  function saveOnboardingName() {
+    const val = document.getElementById("onboarding-name-input").value.trim();
+    if (!val) return;
+    userName = val;
+    try { localStorage.setItem(STORAGE_KEYS.name, userName); } catch (e) {}
+    document.getElementById("name-modal").classList.remove("open");
+    updateGreeting();
+    showToast("ברוך הבא, " + userName + "! בהצלחה 🎉", "info");
+  }
+
+  function showToast(msg, type = "success") {
+    const container = document.getElementById("toast-container");
+    const el = document.createElement("div");
+    el.className = "toast " + type;
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2650);
+  }
+
+  function getLevelName(score) {
+    if (score >= 1000) return "מאסטר אנגלית 👑";
+    if (score >= 500) return "אלוף אנגלית 🥇";
+    if (score >= 250) return "שחקן חיזוק 🥈";
+    if (score >= 100) return "מתקדם מהר 🥉";
+    return "מתחיל 🌱";
+  }
+
+  function updateDailyStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (stats.lastActiveDate === today) return;
+
+    if (stats.lastActiveDate) {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (stats.lastActiveDate === yesterday) {
+        stats.streakDays += 1;
+        showToast("🔥 כל הכבוד! " + stats.streakDays + " ימים ברצף!", "bonus");
+      } else {
+        stats.streakDays = 1;
+      }
+    } else {
+      stats.streakDays = 1;
+    }
+    stats.lastActiveDate = today;
+  }
+
+  function recordCorrectAnswer(wordObj, points, label, masteryBoost = 1) {
+    updateDailyStreak();
+    stats.totalScore += points;
+    stats.totalCorrect += 1;
+    stats.currentCombo += 1;
+    if (stats.currentCombo > stats.bestCombo) stats.bestCombo = stats.currentCombo;
+
+    if (wordObj && wordObj.datasetId) {
+      if (!mastery[wordObj.datasetId]) mastery[wordObj.datasetId] = {};
+      const cur = mastery[wordObj.datasetId][wordObj.en] || 0;
+      mastery[wordObj.datasetId][wordObj.en] = Math.min(3, cur + masteryBoost);
+      saveMastery();
+    }
+
+    showToast("+" + points + " נקודות! " + label, "success");
+
+    if (stats.currentCombo > 0 && stats.currentCombo % 5 === 0) {
+      stats.totalScore += 25;
+      showToast("🔥 רצף של " + stats.currentCombo + "! +25 נקודות בונוס!", "bonus");
+    }
+
+    saveStats();
+  }
+
+  function recordWrongAnswer(wordObj) {
+    stats.currentCombo = 0;
+    if (wordObj && wordObj.datasetId) {
+      if (!mastery[wordObj.datasetId]) mastery[wordObj.datasetId] = {};
+      mastery[wordObj.datasetId][wordObj.en] = 0;
+      saveMastery();
+    }
+    addToReview(wordObj);
+    saveStats();
+  }
+
+  function updateStatsUI() {
+    document.getElementById("top-total-score").textContent = stats.totalScore;
+    document.getElementById("top-streak").textContent = stats.streakDays;
+    document.getElementById("top-combo").textContent = stats.currentCombo;
+
+    document.getElementById("ach-total-score").textContent = stats.totalScore;
+    document.getElementById("ach-level").textContent = "דרגה: " + getLevelName(stats.totalScore);
+    document.getElementById("ach-streak").textContent = stats.streakDays;
+    document.getElementById("ach-best-combo").textContent = stats.bestCombo;
+    document.getElementById("ach-correct").textContent = stats.totalCorrect;
+  }
+
+  function getDatasetReadiness(ds) {
+    if (!ds || !ds.words || ds.words.length === 0) return 0;
+    const dsMap = mastery[ds.id] || {};
+    let sum = 0;
+    ds.words.forEach(w => {
+      const level = dsMap[w.en] || 0;
+      sum += (level / 3) * 100;
+    });
+    return Math.round(sum / ds.words.length);
+  }
+
+  function renderAchievements() {
+    updateStatsUI();
+    const list = document.getElementById("readiness-list");
+    if (datasets.length === 0) {
+      list.innerHTML = '<div class="empty-state">עדיין לא נטענו רשימות מילים.</div>';
+      return;
+    }
+
+    list.innerHTML = "";
+    datasets.forEach(ds => {
+      const pct = getDatasetReadiness(ds);
+      let color = "#ef4444";
+      let status = "בתחילת הדרך – בואו נתאמן!";
+      if (pct >= 80) { color = "#10b981"; status = "מוכן למבחן! אלוף!"; }
+      else if (pct >= 40) { color = "#f59e0b"; status = "מתקדמים יפה! המשיכו כך"; }
+
+      const item = document.createElement("div");
+      item.className = "readiness-item";
+      item.innerHTML =
+        '<div class="readiness-header">' +
+          '<span>' + ds.title + '</span>' +
+          '<span style="color:' + color + ';">' + pct + '%</span>' +
+        '</div>' +
+        '<div class="progress-track">' +
+          '<div class="progress-fill" style="width:' + pct + '%; background:' + color + ';"></div>' +
+        '</div>' +
+        '<div class="readiness-note">' + status + '</div>';
+      list.appendChild(item);
+    });
+  }
+
+  function shareToWhatsApp() {
+    const who = userName || "אני";
+    let msg = "🏆 הי! הנה סיכום התרגול של " + who + " באנגלית:
+";
+    msg += "⭐ ניקוד כללי: " + stats.totalScore + " נקודות (" + getLevelName(stats.totalScore) + ")
+";
+    msg += "🔥 רצף יומי: " + stats.streakDays + " ימים ברצף
+";
+    msg += "⚡ שיא רצף תשובות: " + stats.bestCombo + "
+";
+    datasets.forEach(ds => {
+      msg += "📊 מוכנות ל-" + ds.title + ": " + getDatasetReadiness(ds) + "%
+";
+    });
+    const url = "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
   }
 
   function addToReview(wordObj) {
@@ -402,6 +902,9 @@
   function removeFromReview(en) {
     reviewWords = reviewWords.filter(w => w.en !== en);
     saveReview();
+    stats.totalScore += 15;
+    saveStats();
+    showToast("+15 נקודות בונוס! התגברת על מילה לחיזוק!", "bonus");
     renderReviewList();
   }
 
@@ -421,20 +924,115 @@
     }
   }
 
-  // פונקציית הקראה באנגלית (מהירות 0.8)
+  // Voices & Settings
+  let availableVoices = [];
+
+  function populateVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const all = window.speechSynthesis.getVoices() || [];
+    availableVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+    const select = document.getElementById("setting-voice");
+    if (!select) return;
+    select.innerHTML = "";
+
+    const autoOpt = document.createElement("option");
+    autoOpt.value = "";
+    autoOpt.textContent = "אוטומטי (הכי ברור במכשיר)";
+    select.appendChild(autoOpt);
+
+    availableVoices.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v.name;
+      opt.textContent = v.name + " (" + v.lang + ")";
+      select.appendChild(opt);
+    });
+
+    select.value = voiceSettings.voiceName || "";
+  }
+
+  if ("speechSynthesis" in window) {
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  function getSelectedVoice() {
+    if (!availableVoices.length) populateVoices();
+    if (voiceSettings.voiceName) {
+      const found = availableVoices.find(v => v.name === voiceSettings.voiceName);
+      if (found) return found;
+    }
+    const priorityNames = ["Samantha", "Aaron", "Nicky", "Google US English", "Google UK English Female"];
+    return (
+      availableVoices.find(v => priorityNames.some(name => v.name.includes(name))) ||
+      availableVoices.find(v => v.lang === "en-US") ||
+      availableVoices[0] ||
+      null
+    );
+  }
+
   function speakWord(text) {
     if (!text) return;
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = "en-US";
-        utterance.rate = 0.8;
-        window.speechSynthesis.speak(utterance);
+        setTimeout(() => {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "en-US";
+          utterance.rate = Number(voiceSettings.rate) || 0.8;
+          utterance.pitch = 1.0;
+          utterance.volume = Number(voiceSettings.volume) || 0.85;
+          const v = getSelectedVoice();
+          if (v) utterance.voice = v;
+          window.speechSynthesis.speak(utterance);
+        }, 60);
       }
     } catch (e) {}
   }
 
+  function openSettings() {
+    populateVoices();
+    document.getElementById("setting-name").value = userName;
+    document.getElementById("setting-voice").value = voiceSettings.voiceName || "";
+    document.getElementById("setting-rate").value = voiceSettings.rate;
+    document.getElementById("setting-rate-val").textContent = voiceSettings.rate;
+    document.getElementById("setting-volume").value = voiceSettings.volume;
+    document.getElementById("setting-volume-val").textContent = voiceSettings.volume;
+    document.getElementById("settings-modal").classList.add("open");
+  }
+
+  function closeSettings() {
+    document.getElementById("settings-modal").classList.remove("open");
+  }
+
+  function testVoice() {
+    const tempVoiceName = document.getElementById("setting-voice").value;
+    const tempRate = Number(document.getElementById("setting-rate").value);
+    const tempVol = Number(document.getElementById("setting-volume").value);
+    const prev = { ...voiceSettings };
+    voiceSettings = { voiceName: tempVoiceName, rate: tempRate, volume: tempVol };
+    speakWord("Hello! Let's practice English together.");
+    voiceSettings = prev;
+  }
+
+  function saveSettings() {
+    const newName = document.getElementById("setting-name").value.trim();
+    if (newName) {
+      userName = newName;
+      try { localStorage.setItem(STORAGE_KEYS.name, userName); } catch (e) {}
+      updateGreeting();
+    }
+    voiceSettings = {
+      voiceName: document.getElementById("setting-voice").value,
+      rate: Number(document.getElementById("setting-rate").value),
+      volume: Number(document.getElementById("setting-volume").value)
+    };
+    try { localStorage.setItem(STORAGE_KEYS.voice, JSON.stringify(voiceSettings)); } catch (e) {}
+    closeSettings();
+    showToast("ההגדרות נשמרו בהצלחה ✓", "info");
+  }
+
+  // Data Loading
   async function loadAllData() {
     const errorBanner = document.getElementById("error-banner");
     try {
@@ -475,6 +1073,7 @@
       });
 
       applyFilter("all");
+      renderAchievements();
     } catch (err) {
       errorBanner.style.display = "block";
       errorBanner.textContent = "לא הצלחנו לטעון את קבצי המילים. ודאו שתיקיית english-learning-data הועלתה ל-GitHub ושאתם פותחים את האפליקציה דרך הקישור של GitHub Pages.";
@@ -483,8 +1082,7 @@
   }
 
   function onFilterChange() {
-    const val = document.getElementById("dataset-filter").value;
-    applyFilter(val);
+    applyFilter(document.getElementById("dataset-filter").value);
   }
 
   function applyFilter(datasetId) {
@@ -494,7 +1092,6 @@
       const ds = datasets.find(d => d.id === datasetId);
       words = ds ? ds.words.slice() : [];
     }
-
     fcIndex = 0;
     currentQuizWord = null;
     currentSpellingWord = null;
@@ -506,6 +1103,7 @@
       if (activePanel.id === "panel-match") initMatchGame();
       if (activePanel.id === "panel-spelling") nextSpelling();
       if (activePanel.id === "panel-review") renderReviewList();
+      if (activePanel.id === "panel-achievements") renderAchievements();
     }
   }
 
@@ -519,8 +1117,10 @@
     if (tabName === "match") initMatchGame();
     if (tabName === "spelling" && !currentSpellingWord) nextSpelling();
     if (tabName === "review") renderReviewList();
+    if (tabName === "achievements") renderAchievements();
   }
 
+  // Flashcards
   let fcIndex = 0;
   function renderFlashcard() {
     const card = document.getElementById("flashcard");
@@ -544,30 +1144,19 @@
       document.getElementById("fc-counter").textContent = (fcIndex + 1) + " / " + words.length;
     }, 80);
   }
-  function flipCard() {
-    document.getElementById("flashcard").classList.toggle("flipped");
-  }
-  function nextCard() {
-    if (words.length === 0) return;
-    fcIndex = (fcIndex + 1) % words.length;
-    renderFlashcard();
-  }
-  function prevCard() {
-    if (words.length === 0) return;
-    fcIndex = (fcIndex - 1 + words.length) % words.length;
-    renderFlashcard();
-  }
+  function flipCard() { document.getElementById("flashcard").classList.toggle("flipped"); }
+  function nextCard() { if (!words.length) return; fcIndex = (fcIndex + 1) % words.length; renderFlashcard(); }
+  function prevCard() { if (!words.length) return; fcIndex = (fcIndex - 1 + words.length) % words.length; renderFlashcard(); }
 
+  // Quiz
   let currentQuizWord = null;
   let quizScore = 0;
   let quizAnswered = false;
 
-  function shuffle(arr) {
-    return arr.slice().sort(() => Math.random() - 0.5);
-  }
+  function shuffle(arr) { return arr.slice().sort(() => Math.random() - 0.5); }
 
   function nextQuizQuestion() {
-    if (words.length === 0) return;
+    if (!words.length) return;
     quizAnswered = false;
     document.getElementById("quiz-feedback").textContent = "";
     document.getElementById("quiz-next-btn").style.display = "none";
@@ -601,10 +1190,11 @@
       document.getElementById("quiz-score").textContent = quizScore;
       document.getElementById("quiz-feedback").textContent = "כל הכבוד! תשובה נכונה";
       document.getElementById("quiz-feedback").style.color = "var(--success)";
+      recordCorrectAnswer(currentQuizWord, 10, "תשובה נכונה!", 1);
       speakWord(currentQuizWord.en);
     } else {
       btn.classList.add("wrong");
-      addToReview(currentQuizWord);
+      recordWrongAnswer(currentQuizWord);
       allBtns.forEach(b => {
         if (b.textContent === currentQuizWord.he) b.classList.add("correct");
       });
@@ -614,13 +1204,16 @@
     document.getElementById("quiz-next-btn").style.display = "inline-flex";
   }
 
+  // Match Game
   let matchSelectedEn = null;
   let matchSelectedHe = null;
   let matchedCount = 0;
   let currentRoundSize = 5;
+  let matchMistakes = 0;
 
   function initMatchGame() {
     matchedCount = 0;
+    matchMistakes = 0;
     matchSelectedEn = null;
     matchSelectedHe = null;
     document.getElementById("match-feedback").textContent = "";
@@ -629,7 +1222,7 @@
     enCol.innerHTML = "";
     heCol.innerHTML = "";
 
-    if (words.length === 0) return;
+    if (!words.length) return;
 
     const pool = shuffle(words);
     const round = [];
@@ -683,12 +1276,20 @@
         enItem.el.classList.add("matched");
         heItem.el.classList.add("matched");
         matchedCount++;
+        recordCorrectAnswer(enItem.wordObj, 5, "התאמה נכונה!", 1);
+
         if (matchedCount === currentRoundSize) {
           document.getElementById("match-feedback").textContent = "אלופים! התאמתם את כל הזוגות!";
           document.getElementById("match-feedback").style.color = "var(--success)";
+          if (matchMistakes === 0) {
+            stats.totalScore += 15;
+            saveStats();
+            showToast("🏆 סבב מושלם בלי טעויות! +15 בונוס!", "bonus");
+          }
         }
       } else {
-        addToReview(enItem.wordObj);
+        matchMistakes++;
+        recordWrongAnswer(enItem.wordObj);
         enItem.el.classList.add("wrong");
         heItem.el.classList.add("wrong");
         setTimeout(() => {
@@ -699,11 +1300,12 @@
     }
   }
 
+  // Spelling
   let currentSpellingWord = null;
   let spellingHintLevel = 0;
 
   function nextSpelling() {
-    if (words.length === 0) return;
+    if (!words.length) return;
     currentSpellingWord = words[Math.floor(Math.random() * words.length)];
     spellingHintLevel = 0;
     document.getElementById("sp-he").textContent = currentSpellingWord.he;
@@ -728,15 +1330,20 @@
     if (val === target) {
       fb.textContent = "מצוין! איות מדויק";
       fb.style.color = "var(--success)";
+      const pts = spellingHintLevel === 0 ? 20 : 10;
+      const lbl = spellingHintLevel === 0 ? "איות מושלם!" : "איות נכון עם רמז!";
+      const boost = spellingHintLevel === 0 ? 2 : 1;
+      recordCorrectAnswer(currentSpellingWord, pts, lbl, boost);
       speakWord(currentSpellingWord.en);
     } else {
-      addToReview(currentSpellingWord);
+      recordWrongAnswer(currentSpellingWord);
       fb.textContent = "כמעט! התשובה הנכונה היא: " + currentSpellingWord.en;
       fb.style.color = "var(--danger)";
     }
     document.getElementById("sp-next-btn").style.display = "inline-flex";
   }
 
+  // Review List
   function renderReviewList() {
     const container = document.getElementById("review-list");
     if (reviewWords.length === 0) {
@@ -777,7 +1384,14 @@
     });
   }
 
+  // Init
+  loadLocalState();
+  updateGreeting();
+  updateStatsUI();
   updateReviewBadge();
+  if (!userName) {
+    document.getElementById("name-modal").classList.add("open");
+  }
   loadAllData();
 </script>
 </body>
