@@ -966,21 +966,25 @@ function shareToWhatsApp() {
     );
   }
 
-  function speakWord(text) {
+function speakWord(text) {
     if (!text) return;
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         setTimeout(() => {
           const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = "en-US";
+          const v = getSelectedVoice();
+          if (v) {
+            utterance.voice = v;
+            utterance.lang = v.lang; // קריטי: תואם בדיוק לקול שנבחר כדי שלא יידרס
+          } else {
+            utterance.lang = "en-US";
+          }
           utterance.rate = Number(voiceSettings.rate) || 0.8;
           utterance.pitch = 1.0;
           utterance.volume = Number(voiceSettings.volume) || 0.85;
-          const v = getSelectedVoice();
-          if (v) utterance.voice = v;
           window.speechSynthesis.speak(utterance);
-        }, 60);
+        }, 80);
       }
     } catch (e) {}
   }
