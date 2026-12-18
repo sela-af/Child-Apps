@@ -874,19 +874,33 @@
   }
 
 function shareToWhatsApp() {
-    const who = userName || "אני";
-    let msg = "🏆 הי! הנה סיכום התרגול של " + who + " באנגלית:\n";
-    msg += "⭐ ניקוד כללי: " + stats.totalScore + " נקודות (" + getLevelName(stats.totalScore) + ")\n";
-    msg += "🔥 רצף יומי: " + stats.streakDays + " ימים ברצף\n";
-    msg += "⚡ שיא רצף תשובות: " + stats.bestCombo + "\n";
-    datasets.forEach(ds => {
-      msg += "📊 מוכנות ל-" + ds.title + ": " + getDatasetReadiness(ds) + "%\n";
-    });
+    try {
+      const who = userName || "אני";
+      const lines = [
+        "🏆 הי! הנה סיכום התרגול של " + who + " באנגלית:",
+        "⭐ ניקוד כללי: " + stats.totalScore + " נקודות (" + getLevelName(stats.totalScore) + ")",
+        "🔥 רצף יומי: " + stats.streakDays + " ימים ברצף",
+        "⚡ שיא רצף תשובות: " + stats.bestCombo
+      ];
+      datasets.forEach(ds => {
+        lines.push("📊 מוכנות ל-" + ds.title + ": " + getDatasetReadiness(ds) + "%");
+      });
 
-    const url = "https://wa.me/?text=" + encodeURIComponent(msg);
+      const msg = lines.join("\n");
+      const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
 
-    // פתיחה ישירה שעובדת טוב יותר במובייל ולא נחסמת כפופ-אפ
-    window.location.href = url;
+      showToast("פותח וואטסאפ לשיתוף...", "info");
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (err) {
+      alert("שגיאה בשיתוף: " + err.message);
+    }
   }
   
   function addToReview(wordObj) {
