@@ -882,8 +882,11 @@ function shareToWhatsApp() {
     datasets.forEach(ds => {
       msg += "📊 מוכנות ל-" + ds.title + ": " + getDatasetReadiness(ds) + "%\n";
     });
+
     const url = "https://wa.me/?text=" + encodeURIComponent(msg);
-    window.open(url, "_blank");
+
+    // פתיחה ישירה שעובדת טוב יותר במובייל ולא נחסמת כפופ-אפ
+    window.location.href = url;
   }
   
   function addToReview(wordObj) {
