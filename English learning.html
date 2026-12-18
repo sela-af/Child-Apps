@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="תרגול אנגלית" />
-  <title>תרגול אנגלית לכיתה ד' 🚀</title>
+  <title>תרגול אנגלית לכיתה ד'</title>
   <style>
     :root {
       --primary: #4f46e5;
@@ -15,19 +15,12 @@
       --success-light: #d1fae5;
       --danger: #ef4444;
       --danger-light: #fee2e2;
-      --warning: #f59e0b;
-      --bg: #f0f4ff;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --radius: 20px;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 16px;
@@ -39,41 +32,20 @@
       flex-direction: column;
       align-items: center;
     }
-
-    .app-container {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.7rem;
-      color: var(--primary);
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
+    .app-container { width: 100%; max-width: 600px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { margin: 0; font-size: 1.7rem; color: var(--primary); }
+    .subtitle { margin: 4px 0 0; font-size: 0.95rem; color: var(--muted); }
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       padding: 6px;
       border-radius: 16px;
       margin-bottom: 20px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
-
     .tab-btn {
       border: none;
       background: transparent;
@@ -87,28 +59,20 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      transition: all 0.2s ease;
     }
-
-    .tab-btn span.icon {
-      font-size: 1.3rem;
-    }
-
+    .tab-btn span.icon { font-size: 1.3rem; }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
       box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
     }
-
     .badge {
       background: var(--danger);
       color: #fff;
       font-size: 0.65rem;
       padding: 1px 6px;
       border-radius: 10px;
-      margin-top: -2px;
     }
-
     .panel {
       display: none;
       background: var(--card);
@@ -117,18 +81,7 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       min-height: 360px;
     }
-
-    .panel.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Buttons */
+    .panel.active { display: block; }
     .btn {
       border: none;
       border-radius: 14px;
@@ -136,38 +89,15 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
     }
-
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger-light);
-      color: var(--danger);
-    }
-
-    /* Flashcards */
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--primary-light); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger-light); color: var(--danger); }
     .flashcard-scene {
       perspective: 1000px;
       width: 100%;
@@ -175,7 +105,6 @@
       margin: 12px 0 18px;
       cursor: pointer;
     }
-
     .flashcard {
       width: 100%;
       height: 100%;
@@ -183,16 +112,13 @@
       transform-style: preserve-3d;
       transition: transform 0.5s ease;
     }
-
-    .flashcard.flipped {
-      transform: rotateY(180deg);
-    }
-
+    .flashcard.flipped { transform: rotateY(180deg); }
     .card-face {
       position: absolute;
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -202,51 +128,20 @@
       text-align: center;
       border: 3px solid #e2e8f0;
     }
-
     .card-front {
       background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
       border-color: #c7d2fe;
     }
-
     .card-back {
       background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
       border-color: #6ee7b7;
       transform: rotateY(180deg);
     }
-
-    .word-en {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--primary);
-      direction: ltr;
-    }
-
-    .word-he {
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: #047857;
-    }
-
-    .word-hint {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .controls-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .counter {
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Quiz */
+    .word-en { font-size: 2.5rem; font-weight: 800; color: var(--primary); direction: ltr; }
+    .word-he { font-size: 2.3rem; font-weight: 800; color: #047857; }
+    .word-hint { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+    .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .counter { font-weight: 700; color: var(--muted); font-size: 0.95rem; }
     .quiz-word-box {
       text-align: center;
       background: var(--primary-light);
@@ -254,14 +149,7 @@
       padding: 20px;
       margin-bottom: 16px;
     }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .option-btn {
       padding: 16px 12px;
       border-radius: 14px;
@@ -271,47 +159,12 @@
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .option-btn:hover {
-      border-color: var(--primary);
-    }
-
-    .option-btn.correct {
-      background: var(--success-light);
-      border-color: var(--success);
-      color: #065f46;
-    }
-
-    .option-btn.wrong {
-      background: var(--danger-light);
-      border-color: var(--danger);
-      color: #991b1b;
-    }
-
-    .feedback {
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.1rem;
-      min-height: 28px;
-      margin-bottom: 10px;
-    }
-
-    /* Matching Game */
-    .match-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .match-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .option-btn.correct { background: var(--success-light); border-color: var(--success); color: #065f46; }
+    .option-btn.wrong { background: var(--danger-light); border-color: var(--danger); color: #991b1b; }
+    .feedback { text-align: center; font-weight: 700; font-size: 1.1rem; min-height: 28px; margin-bottom: 10px; }
+    .match-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-item {
       padding: 14px 10px;
       border-radius: 14px;
@@ -321,37 +174,10 @@
       font-weight: 700;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .match-item.selected {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: scale(1.03);
-    }
-
-    .match-item.matched {
-      background: var(--success-light);
-      border-color: var(--success);
-      color: #065f46;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .match-item.wrong {
-      background: var(--danger-light);
-      border-color: var(--danger);
-      animation: shake 0.3s;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    /* Spelling */
+    .match-item.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+    .match-item.matched { background: var(--success-light); border-color: var(--success); color: #065f46; opacity: 0.55; pointer-events: none; }
+    .match-item.wrong { background: var(--danger-light); border-color: var(--danger); }
     .spelling-input {
       width: 100%;
       padding: 14px;
@@ -364,12 +190,6 @@
       margin: 12px 0;
       font-weight: 700;
     }
-
-    .spelling-input:focus {
-      border-color: var(--primary);
-    }
-
-    /* Review List */
     .review-item {
       display: flex;
       justify-content: space-between;
@@ -380,46 +200,40 @@
       border-radius: 12px;
       margin-bottom: 8px;
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
 
 <div class="app-container">
   <header>
-    <h1>תרגול אנגלית – כיתה ד' 🚀</h1>
+    <h1>תרגול אנגלית – כיתה ד'</h1>
     <p class="subtitle">רשימת המילים למבחן • דצמבר 2026</p>
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('flashcards', this)">
+    <button type="button" class="tab-btn active" onclick="switchTab('flashcards', this)">
       <span class="icon">🗂️</span>
       <span>כרטיסיות</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('quiz', this)">
+    <button type="button" class="tab-btn" onclick="switchTab('quiz', this)">
       <span class="icon">🎯</span>
       <span>חידון</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('match', this)">
+    <button type="button" class="tab-btn" onclick="switchTab('match', this)">
       <span class="icon">🧩</span>
       <span>התאמה</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('spelling', this)">
+    <button type="button" class="tab-btn" onclick="switchTab('spelling', this)">
       <span class="icon">⌨️</span>
       <span>הכתבה</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('review', this)">
+    <button type="button" class="tab-btn" onclick="switchTab('review', this)">
       <span class="icon">⭐</span>
       <span>חיזוק <span id="review-badge" class="badge" style="display:none;">0</span></span>
     </button>
   </nav>
 
-  <!-- 1. כרטיסיות -->
   <section id="panel-flashcards" class="panel active">
     <div style="text-align:center; color:var(--muted); font-size:0.9rem;">
       לחצו על הכרטיסייה כדי להפוך אותה!
@@ -436,6 +250,418 @@
         </div>
       </div>
     </div>
-
     <div style="text-align:center; margin-bottom:16px;">
-      <button class="btn btn-secondary" onclick="
+      <button type="button" class="btn btn-secondary" onclick="speakWord(words[fcIndex].en)">
+        🔊 השמע מילה
+      </button>
+    </div>
+    <div class="controls-row">
+      <button type="button" class="btn btn-primary" onclick="prevCard()">➡️ הקודם</button>
+      <span class="counter" id="fc-counter">1 / 32</span>
+      <button type="button" class="btn btn-primary" onclick="nextCard()">הבא ⬅️</button>
+    </div>
+  </section>
+
+  <section id="panel-quiz" class="panel">
+    <div class="controls-row" style="margin-bottom:12px;">
+      <span class="counter">ניקוד: <strong id="quiz-score">0</strong></span>
+      <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="nextQuizQuestion()">דלג ↻</button>
+    </div>
+    <div class="quiz-word-box">
+      <div class="word-en" id="quiz-word" style="margin-bottom:8px;">computer</div>
+      <button type="button" class="btn btn-secondary" style="padding:6px 14px; font-size:0.9rem;" onclick="speakWord(currentQuizWord.en)">🔊 השמע</button>
+    </div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="feedback" id="quiz-feedback"></div>
+    <div style="text-align:center;">
+      <button type="button" class="btn btn-primary" id="quiz-next-btn" style="display:none;" onclick="nextQuizQuestion()">למילה הבאה ⬅️</button>
+    </div>
+  </section>
+
+  <section id="panel-match" class="panel">
+    <div class="controls-row" style="margin-bottom:14px;">
+      <span style="font-weight:700; color:var(--muted);">חברו בין המילה לתרגום שלה:</span>
+      <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="initMatchGame()">סבב חדש ↻</button>
+    </div>
+    <div class="match-grid">
+      <div class="match-col" id="match-en-col"></div>
+      <div class="match-col" id="match-he-col"></div>
+    </div>
+    <div class="feedback" id="match-feedback"></div>
+  </section>
+
+  <section id="panel-spelling" class="panel">
+    <div class="quiz-word-box">
+      <div style="font-size:0.95rem; color:var(--muted); margin-bottom:4px;">איך כותבים באנגלית:</div>
+      <div class="word-he" id="sp-he">מחשב</div>
+      <div class="word-hint" id="sp-note"></div>
+      <button type="button" class="btn btn-secondary" style="margin-top:10px; padding:6px 14px; font-size:0.9rem;" onclick="speakWord(currentSpellingWord.en)">🔊 רמז שמיעה</button>
+    </div>
+    <input type="text" id="sp-input" class="spelling-input" placeholder="הקלידו באנגלית..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkSpelling()" />
+    <div class="feedback" id="sp-feedback"></div>
+    <div class="controls-row" style="justify-content:center; gap:12px;">
+      <button type="button" class="btn btn-primary" onclick="checkSpelling()">בדיקה ✓</button>
+      <button type="button" class="btn btn-secondary" onclick="showSpellingHint()">רמז אות</button>
+      <button type="button" class="btn btn-success" id="sp-next-btn" style="display:none;" onclick="nextSpelling()">הבא ⬅️</button>
+    </div>
+  </section>
+
+  <section id="panel-review" class="panel">
+    <div class="controls-row" style="margin-bottom:12px;">
+      <h3 style="margin:0; color:var(--primary);">מילים שצריך לחזק</h3>
+      <button type="button" class="btn btn-danger" style="padding:6px 12px; font-size:0.8rem;" onclick="clearReviewList()">נקה רשימה</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+      כל מילה שתטעו בה בחידון, בהתאמה או בהכתבה תופיע כאן אוטומטית כדי שתוכלו לחזור עליה.
+    </p>
+    <div id="review-list"></div>
+  </section>
+</div>
+
+<script>
+  const words = [
+    { en: "bird", he: "ציפור" },
+    { en: "computer", he: "מחשב" },
+    { en: "eraser", he: "מחק" },
+    { en: "learn", he: "ללמוד" },
+    { en: "week", he: "שבוע" },
+    { en: "meet", he: "לפגוש" },
+    { en: "art", he: "אומנות" },
+    { en: "music", he: "מוזיקה" },
+    { en: "brother", he: "אח" },
+    { en: "teacher", he: "מורה" },
+    { en: "write", he: "לכתוב" },
+    { en: "food", he: "אוכל" },
+    { en: "pencil", he: "עיפרון" },
+    { en: "year", he: "שנה" },
+    { en: "paper", he: "נייר" },
+    { en: "friend", he: "חבר" },
+    { en: "school", he: "בית ספר" },
+    { en: "the", he: "הא הידיעה (ה)" },
+    { en: "we", he: "אנחנו" },
+    { en: "games", he: "משחקים" },
+    { en: "class", he: "כיתה" },
+    { en: "town", he: "עיר" },
+    { en: "board", he: "לוח" },
+    { en: "read", he: "לקרוא" },
+    { en: "home", he: "בית", note: "(הבית שלך / תחושת שייכות)" },
+    { en: "draw", he: "לצייר" },
+    { en: "sing", he: "לשיר" },
+    { en: "basketball", he: "כדורסל" },
+    { en: "cake", he: "עוגה" },
+    { en: "cow", he: "פרה" },
+    { en: "rain", he: "גשם" },
+    { en: "house", he: "בית", note: "(מבנה פיזי של בית)" }
+  ];
+
+  let reviewWords = [];
+  try {
+    reviewWords = JSON.parse(localStorage.getItem("eng_grade4_review") || "[]");
+  } catch (e) {
+    reviewWords = [];
+  }
+
+  function saveReview() {
+    try {
+      localStorage.setItem("eng_grade4_review", JSON.stringify(reviewWords));
+    } catch (e) {}
+    updateReviewBadge();
+  }
+
+  function addToReview(wordObj) {
+    if (!reviewWords.some(w => w.en === wordObj.en)) {
+      reviewWords.push(wordObj);
+      saveReview();
+    }
+  }
+
+  function removeFromReview(en) {
+    reviewWords = reviewWords.filter(w => w.en !== en);
+    saveReview();
+    renderReviewList();
+  }
+
+  function clearReviewList() {
+    reviewWords = [];
+    saveReview();
+    renderReviewList();
+  }
+
+  function updateReviewBadge() {
+    const badge = document.getElementById("review-badge");
+    if (reviewWords.length > 0) {
+      badge.textContent = reviewWords.length;
+      badge.style.display = "inline-block";
+    } else {
+      badge.style.display = "none";
+    }
+  }
+
+  function speakWord(text) {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    } catch (e) {}
+  }
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + tabName).classList.add("active");
+
+    if (tabName === "quiz" && !currentQuizWord) nextQuizQuestion();
+    if (tabName === "match") initMatchGame();
+    if (tabName === "spelling" && !currentSpellingWord) nextSpelling();
+    if (tabName === "review") renderReviewList();
+  }
+
+  let fcIndex = 0;
+  function renderFlashcard() {
+    const card = document.getElementById("flashcard");
+    card.classList.remove("flipped");
+    const w = words[fcIndex];
+    setTimeout(() => {
+      document.getElementById("fc-en").textContent = w.en;
+      document.getElementById("fc-he").textContent = w.he;
+      document.getElementById("fc-note").textContent = w.note || "";
+      document.getElementById("fc-counter").textContent = (fcIndex + 1) + " / " + words.length;
+    }, 80);
+  }
+  function flipCard() {
+    document.getElementById("flashcard").classList.toggle("flipped");
+  }
+  function nextCard() {
+    fcIndex = (fcIndex + 1) % words.length;
+    renderFlashcard();
+  }
+  function prevCard() {
+    fcIndex = (fcIndex - 1 + words.length) % words.length;
+    renderFlashcard();
+  }
+
+  let currentQuizWord = null;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  function shuffle(arr) {
+    return arr.slice().sort(() => Math.random() - 0.5);
+  }
+
+  function nextQuizQuestion() {
+    quizAnswered = false;
+    document.getElementById("quiz-feedback").textContent = "";
+    document.getElementById("quiz-next-btn").style.display = "none";
+
+    currentQuizWord = words[Math.floor(Math.random() * words.length)];
+    document.getElementById("quiz-word").textContent = currentQuizWord.en;
+
+    const distractors = shuffle(words.filter(w => w.he !== currentQuizWord.he)).slice(0, 3);
+    const options = shuffle([currentQuizWord, ...distractors]);
+
+    const optionsDiv = document.getElementById("quiz-options");
+    optionsDiv.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.textContent = opt.he;
+      btn.onclick = () => checkQuizAnswer(btn, opt);
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function checkQuizAnswer(btn, selected) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const allBtns = document.querySelectorAll("#quiz-options .option-btn");
+
+    if (selected.en === currentQuizWord.en) {
+      btn.classList.add("correct");
+      quizScore += 10;
+      document.getElementById("quiz-score").textContent = quizScore;
+      document.getElementById("quiz-feedback").textContent = "כל הכבוד! תשובה נכונה";
+      document.getElementById("quiz-feedback").style.color = "var(--success)";
+      speakWord(currentQuizWord.en);
+    } else {
+      btn.classList.add("wrong");
+      addToReview(currentQuizWord);
+      allBtns.forEach(b => {
+        if (b.textContent === currentQuizWord.he) b.classList.add("correct");
+      });
+      document.getElementById("quiz-feedback").textContent = "אופס! התרגום של " + currentQuizWord.en + " הוא " + currentQuizWord.he;
+      document.getElementById("quiz-feedback").style.color = "var(--danger)";
+    }
+    document.getElementById("quiz-next-btn").style.display = "inline-flex";
+  }
+
+  let matchSelectedEn = null;
+  let matchSelectedHe = null;
+  let matchedCount = 0;
+  const matchRoundSize = 5;
+
+  function initMatchGame() {
+    matchedCount = 0;
+    matchSelectedEn = null;
+    matchSelectedHe = null;
+    document.getElementById("match-feedback").textContent = "";
+
+    const pool = shuffle(words);
+    const round = [];
+    for (let i = 0; i < pool.length; i++) {
+      if (!round.some(r => r.he === pool[i].he)) round.push(pool[i]);
+      if (round.length === matchRoundSize) break;
+    }
+
+    const enCol = document.getElementById("match-en-col");
+    const heCol = document.getElementById("match-he-col");
+    enCol.innerHTML = "";
+    heCol.innerHTML = "";
+
+    shuffle(round).forEach(w => {
+      const el = document.createElement("div");
+      el.className = "match-item";
+      el.style.direction = "ltr";
+      el.textContent = w.en;
+      el.onclick = () => selectMatch("en", el, w);
+      enCol.appendChild(el);
+    });
+
+    shuffle(round).forEach(w => {
+      const el = document.createElement("div");
+      el.className = "match-item";
+      el.textContent = w.he;
+      el.onclick = () => selectMatch("he", el, w);
+      heCol.appendChild(el);
+    });
+  }
+
+  function selectMatch(type, el, wordObj) {
+    if (el.classList.contains("matched")) return;
+
+    if (type === "en") {
+      document.querySelectorAll("#match-en-col .match-item").forEach(i => i.classList.remove("selected"));
+      el.classList.add("selected");
+      matchSelectedEn = { el, wordObj };
+      speakWord(wordObj.en);
+    } else {
+      document.querySelectorAll("#match-he-col .match-item").forEach(i => i.classList.remove("selected"));
+      el.classList.add("selected");
+      matchSelectedHe = { el, wordObj };
+    }
+
+    if (matchSelectedEn && matchSelectedHe) {
+      const enItem = matchSelectedEn;
+      const heItem = matchSelectedHe;
+      matchSelectedEn = null;
+      matchSelectedHe = null;
+
+      if (enItem.wordObj.en === heItem.wordObj.en) {
+        enItem.el.classList.remove("selected");
+        heItem.el.classList.remove("selected");
+        enItem.el.classList.add("matched");
+        heItem.el.classList.add("matched");
+        matchedCount++;
+        if (matchedCount === matchRoundSize) {
+          document.getElementById("match-feedback").textContent = "אלופים! התאמתם את כל הזוגות!";
+          document.getElementById("match-feedback").style.color = "var(--success)";
+        }
+      } else {
+        addToReview(enItem.wordObj);
+        enItem.el.classList.add("wrong");
+        heItem.el.classList.add("wrong");
+        setTimeout(() => {
+          enItem.el.classList.remove("wrong", "selected");
+          heItem.el.classList.remove("wrong", "selected");
+        }, 450);
+      }
+    }
+  }
+
+  let currentSpellingWord = null;
+  let spellingHintLevel = 0;
+
+  function nextSpelling() {
+    currentSpellingWord = words[Math.floor(Math.random() * words.length)];
+    spellingHintLevel = 0;
+    document.getElementById("sp-he").textContent = currentSpellingWord.he;
+    document.getElementById("sp-note").textContent = currentSpellingWord.note || "";
+    document.getElementById("sp-input").value = "";
+    document.getElementById("sp-feedback").textContent = "";
+    document.getElementById("sp-next-btn").style.display = "none";
+  }
+
+  function showSpellingHint() {
+    if (!currentSpellingWord) return;
+    spellingHintLevel = Math.min(spellingHintLevel + 1, currentSpellingWord.en.length);
+    document.getElementById("sp-input").value = currentSpellingWord.en.slice(0, spellingHintLevel);
+  }
+
+  function checkSpelling() {
+    if (!currentSpellingWord) return;
+    const val = document.getElementById("sp-input").value.trim().toLowerCase();
+    const target = currentSpellingWord.en.toLowerCase();
+    const fb = document.getElementById("sp-feedback");
+
+    if (val === target) {
+      fb.textContent = "מצוין! איות מדויק";
+      fb.style.color = "var(--success)";
+      speakWord(currentSpellingWord.en);
+    } else {
+      addToReview(currentSpellingWord);
+      fb.textContent = "כמעט! התשובה הנכונה היא: " + currentSpellingWord.en;
+      fb.style.color = "var(--danger)";
+    }
+    document.getElementById("sp-next-btn").style.display = "inline-flex";
+  }
+
+  function renderReviewList() {
+    const container = document.getElementById("review-list");
+    if (reviewWords.length === 0) {
+      container.innerHTML = '<div class="empty-state">כל הכבוד! אין כרגע מילים שצריך לחזק.</div>';
+      return;
+    }
+
+    container.innerHTML = "";
+    reviewWords.forEach(w => {
+      const row = document.createElement("div");
+      row.className = "review-item";
+      const left = document.createElement("div");
+      left.innerHTML = '<strong style="font-size:1.2rem; color:var(--primary); direction:ltr; display:inline-block;">' + w.en + '</strong><span style="margin:0 8px; color:var(--muted);">—</span><span style="font-weight:700;">' + w.he + '</span>';
+
+      const right = document.createElement("div");
+      right.style.display = "flex";
+      right.style.gap = "6px";
+
+      const speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "btn btn-secondary";
+      speakBtn.style.padding = "6px 10px";
+      speakBtn.textContent = "🔊";
+      speakBtn.onclick = () => speakWord(w.en);
+
+      const doneBtn = document.createElement("button");
+      doneBtn.type = "button";
+      doneBtn.className = "btn btn-success";
+      doneBtn.style.padding = "6px 10px";
+      doneBtn.textContent = "✓ למדתי";
+      doneBtn.onclick = () => removeFromReview(w.en);
+
+      right.appendChild(speakBtn);
+      right.appendChild(doneBtn);
+      row.appendChild(left);
+      row.appendChild(right);
+      container.appendChild(row);
+    });
+  }
+
+  updateReviewBadge();
+  renderFlashcard();
+</script>
+</body>
+</html>
