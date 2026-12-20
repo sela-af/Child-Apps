@@ -842,6 +842,25 @@
     return Math.round(sum / ds.words.length);
   }
 
+function resetDatasetProgress(datasetId, datasetTitle) {
+    if (!confirm('לאפס את ההתקדמות עבור "' + datasetTitle + '"?\n(הניקוד הכללי והרצף היומי יישמרו)')) {
+      return;
+    }
+    if (mastery[datasetId]) {
+      delete mastery[datasetId];
+      saveMastery();
+    }
+    // מסיר גם מילים מהרשימה הזו שנמצאות כרגע ברשימת החיזוק
+    const ds = datasets.find(d => d.id === datasetId);
+    if (ds) {
+      const dsWordSet = new Set(ds.words.map(w => w.en));
+      reviewWords = reviewWords.filter(w => !dsWordSet.has(w.en));
+      saveReview();
+    }
+    renderAchievements();
+    showToast('ההתקדמות ב-"' + datasetTitle + '" אופסה ל-0% 🔄', 'info');
+  }
+
   function renderAchievements() {
     updateStatsUI();
     const list = document.getElementById("readiness-list");
@@ -860,19 +879,51 @@
 
       const item = document.createElement("div");
       item.className = "readiness-item";
-      item.innerHTML =
-        '<div class="readiness-header">' +
-          '<span>' + ds.title + '</span>' +
-          '<span style="color:' + color + ';">' + pct + '%</span>' +
-        '</div>' +
-        '<div class="progress-track">' +
-          '<div class="progress-fill" style="width:' + pct + '%; background:' + color + ';"></div>' +
-        '</div>' +
-        '<div class="readiness-note">' + status + '</div>';
+
+      const header = document.createElement("div");
+      header.className = "readiness-header";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = ds.title;
+
+      const rightGroup = document.createElement("div");
+      rightGroup.style.display = "flex";
+      rightGroup.style.alignItems = "center";
+      rightGroup.style.gap = "8px";
+
+      const pctSpan = document.createElement("span");
+      pctSpan.style.color = color;
+      pctSpan.textContent = pct + "%";
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "btn btn-danger";
+      resetBtn.style.padding = "4px 10px";
+      resetBtn.style.fontSize = "0.75rem";
+      resetBtn.style.borderRadius = "8px";
+      resetBtn.textContent = "🔄 אפס";
+      resetBtn.onclick = () => resetDatasetProgress(ds.id, ds.title);
+
+      rightGroup.appendChild(pctSpan);
+      rightGroup.appendChild(resetBtn);
+      header.appendChild(titleSpan);
+      header.appendChild(rightGroup);
+
+      const track = document.createElement("div");
+      track.className = "progress-track";
+      track.innerHTML = '<div class="progress-fill" style="width:' + pct + '%; background:' + color + ';"></div>';
+
+      const note = document.createElement("div");
+      note.className = "readiness-note";
+      note.textContent = status;
+
+      item.appendChild(header);
+      item.appendChild(track);
+      item.appendChild(note);
       list.appendChild(item);
     });
   }
-
+  
 function shareToWhatsApp() {
     try {
       const who = userName || "אני";
