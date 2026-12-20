@@ -11,4 +11,8 @@
     "type": "vocab",
     "file": "english-learning-data/2026-12-vocab.json"
   }
+  { "id": "colors", "title": "צבעים", "file": "english-learning-data/colors.json" },
+  { "id": "fruits", "title": "פירות", "file": "english-learning-data/fruits.json" },
+  { "id": "vegetables", "title": "ירקות", "file": "english-learning-data/vegetables.json" },
+  { "id": "animals", "title": "חיות", "file": "english-learning-data/animals.json" }
 ]
