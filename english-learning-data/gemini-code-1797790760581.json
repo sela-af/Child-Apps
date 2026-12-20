@@ -1,0 +1,22 @@
+{
+  "id": "vegetables",
+  "title": "ירקות",
+  "words": [
+    { "en": "tomato", "he": "עגבנייה" },
+    { "en": "cucumber", "he": "מלפפון" },
+    { "en": "carrot", "he": "גזר" },
+    { "en": "potato", "he": "תפוח אדמה" },
+    { "en": "onion", "he": "בצל" },
+    { "en": "garlic", "he": "שום" },
+    { "en": "pepper", "he": "פלפל" },
+    { "en": "lettuce", "he": "חסה" },
+    { "en": "cabbage", "he": "כרוב" },
+    { "en": "corn", "he": "תירס" },
+    { "en": "broccoli", "he": "ברוקולי" },
+    { "en": "eggplant", "he": "חציל" },
+    { "en": "mushroom", "he": "פטרייה" },
+    { "en": "peas", "he": "אפונה" },
+    { "en": "avocado", "he": "אבוקדו" },
+    { "en": "sweet potato", "he": "בטטה" }
+  ]
+}

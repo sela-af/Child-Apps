@@ -1,0 +1,30 @@
+{
+  "id": "animals",
+  "title": "חיות",
+  "words": [
+    { "en": "dog", "he": "כלב" },
+    { "en": "cat", "he": "חתול" },
+    { "en": "lion", "he": "אריה" },
+    { "en": "tiger", "he": "נמר / טיגריס" },
+    { "en": "elephant", "he": "פיל" },
+    { "en": "giraffe", "he": "ג'ירפה" },
+    { "en": "zebra", "he": "זברה" },
+    { "en": "monkey", "he": "קוף" },
+    { "en": "bear", "he": "דוב" },
+    { "en": "rabbit", "he": "ארנב" },
+    { "en": "horse", "he": "סוס" },
+    { "en": "cow", "he": "פרה" },
+    { "en": "sheep", "he": "כבשה" },
+    { "en": "chicken", "he": "תרנגולת" },
+    { "en": "duck", "he": "ברווז" },
+    { "en": "bird", "he": "ציפור" },
+    { "en": "fish", "he": "דג" },
+    { "en": "frog", "he": "צפרדע" },
+    { "en": "turtle", "he": "צב" },
+    { "en": "snake", "he": "נחש" },
+    { "en": "mouse", "he": "עכבר" },
+    { "en": "butterfly", "he": "פרפר" },
+    { "en": "bee", "he": "דבורה" },
+    { "en": "dolphin", "he": "דולפין" }
+  ]
+}

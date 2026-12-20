@@ -1,0 +1,20 @@
+{
+  "id": "colors",
+  "title": "צבעים",
+  "words": [
+    { "en": "red", "he": "אדום" },
+    { "en": "blue", "he": "כחול" },
+    { "en": "green", "he": "ירוק" },
+    { "en": "yellow", "he": "צהוב" },
+    { "en": "orange", "he": "כתום" },
+    { "en": "purple", "he": "סגול" },
+    { "en": "pink", "he": "ורוד" },
+    { "en": "black", "he": "שחור" },
+    { "en": "white", "he": "לבן" },
+    { "en": "brown", "he": "חום" },
+    { "en": "gray", "he": "אפור" },
+    { "en": "light blue", "he": "תכלת / כחול בהיר" },
+    { "en": "gold", "he": "זהב" },
+    { "en": "silver", "he": "כסף" }
+  ]
+}

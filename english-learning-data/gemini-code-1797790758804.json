@@ -1,0 +1,22 @@
+{
+  "id": "fruits",
+  "title": "פירות",
+  "words": [
+    { "en": "apple", "he": "תפוח" },
+    { "en": "banana", "he": "בננה" },
+    { "en": "orange", "he": "תפוז" },
+    { "en": "strawberry", "he": "תות" },
+    { "en": "watermelon", "he": "אבטיח" },
+    { "en": "melon", "he": "מלון" },
+    { "en": "grapes", "he": "ענבים" },
+    { "en": "lemon", "he": "לימון" },
+    { "en": "pear", "he": "אגס" },
+    { "en": "peach", "he": "אפרסק" },
+    { "en": "pineapple", "he": "אננס" },
+    { "en": "mango", "he": "מנגו" },
+    { "en": "cherry", "he": "דובדבן" },
+    { "en": "plum", "he": "שזיף" },
+    { "en": "kiwi", "he": "קיווי" },
+    { "en": "pomegranate", "he": "רימון" }
+  ]
+}
